@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guide complet de conduite — Vitesses et 1ère roulante</title>
+<style>
+  :root{ --sky:#BFE3EC; --chalk:#FFFDF6; --ink:#27343B; --c1:#2E9E55; --c2:#D64545; --c3:#F4A83D; --c4:#5B6B79; --c5:#3D5A80; --c6:#2A4D8C; --green:#2E9E55; }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{ font-family:system-ui,'Segoe UI',sans-serif; background:var(--sky); color:var(--ink); padding:20px; }
+  h1{ text-align:center; font-size:2.2rem; margin-bottom:8px; color:var(--ink); }
+  h2{ color:var(--ink); font-weight:900; font-size:1.5rem; margin-top:40px; margin-bottom:20px; border-top:3px solid var(--green); padding-top:20px; }
+  .subtitle{ text-align:center; font-size:1.1rem; color:#5a6a74; margin-bottom:30px; font-weight:600; }
+  .container{ max-width:920px; margin:0 auto; }
+
+  /* PAIRES DE VITESSES */
+  .gear-pair-card{ background:var(--chalk); border-radius:16px; padding:30px; margin-bottom:24px; box-shadow:0 6px 12px rgba(39,52,59,.15); }
+  .gear-pair{ display:grid; grid-template-columns:1fr 1fr; gap:30px; }
+  .gear{ border-left:8px solid var(--color); padding-left:20px; }
+  .gear.g1{ --color:var(--c1); } .gear.g2{ --color:var(--c2); }
+  .gear.g3{ --color:var(--c3); } .gear.g4{ --color:var(--c4); }
+  .gear.g5{ --color:var(--c5); } .gear.g6{ --color:var(--c6); }
+  .gear-number{ font-size:3rem; font-weight:900; color:var(--color); line-height:1; }
+  .gear-name{ font-size:1.5rem; font-weight:800; color:var(--ink); margin-bottom:16px; }
+  .speed-range{ display:inline-block; background:var(--color); color:#fff; padding:10px 18px; border-radius:8px; font-weight:800; font-size:1rem; margin-bottom:16px; }
+  .gear h3{ font-weight:800; font-size:.95rem; color:var(--ink); margin-top:16px; margin-bottom:8px; text-transform:uppercase; letter-spacing:1px; border-bottom:2px solid var(--color); padding-bottom:6px; }
+  .gear p{ font-size:.95rem; line-height:1.6; color:#3a4a54; }
+  .gear ul{ list-style:none; margin-left:0; }
+  .gear li{ font-size:.95rem; line-height:1.6; color:#3a4a54; padding:6px 0; padding-left:22px; position:relative; }
+  .gear li::before{ content:"▸"; position:absolute; left:0; color:var(--color); font-weight:900; }
+
+  /* GRAPHIQUE */
+  .chart-section{ background:var(--chalk); border-radius:16px; padding:24px; margin:30px 0; box-shadow:0 6px 12px rgba(39,52,59,.15); }
+  .chart-title{ font-size:1.3rem; font-weight:900; text-align:center; margin-bottom:20px; color:var(--ink); }
+  .speed-scale{ display:flex; gap:8px; margin:20px 0; align-items:flex-end; height:180px; }
+  .speed-bar{ flex:1; border-radius:8px 8px 0 0; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; padding:12px 8px; color:#fff; font-weight:800; font-size:.9rem; }
+  .sb1{ background:var(--c1); height:20%; } .sb2{ background:var(--c2); height:40%; }
+  .sb3{ background:var(--c3); height:60%; } .sb4{ background:var(--c4); height:80%; }
+  .sb5{ background:var(--c5); height:100%; }
+
+  /* COMPARATIFS */
+  .section-card{ background:var(--chalk); border-radius:16px; padding:24px; margin-bottom:20px; box-shadow:0 6px 12px rgba(39,52,59,.15); border-top:6px solid var(--green); }
+  .comparison-table{ width:100%; border-collapse:collapse; margin:12px 0; font-size:.9rem; }
+  .comparison-table th, .comparison-table td{ padding:12px; text-align:left; border-bottom:1px solid rgba(39,52,59,.15); }
+  .comparison-table th{ background:rgba(39,52,59,.05); font-weight:800; color:var(--ink); }
+  .comparison-table tr:nth-child(even){ background:rgba(255,255,255,.4); }
+
+  /* 1ère ROULANTE */
+  .definition{ background:rgba(46,158,85,.1); border-left:4px solid var(--green); padding:16px; border-radius:8px; margin-bottom:20px; }
+  .definition h3{ color:var(--green); margin-bottom:8px; font-size:.95rem; text-transform:uppercase; letter-spacing:1px; }
+  .definition p{ font-size:.95rem; line-height:1.6; color:#3a4a54; }
+  .phase{ background:rgba(255,255,255,.6); border-left:4px solid var(--green); padding:16px; border-radius:8px; margin-bottom:12px; }
+  .phase-title{ font-weight:800; font-size:.95rem; color:var(--ink); margin-bottom:8px; }
+  .phase-desc{ font-size:.9rem; color:#3a4a54; line-height:1.6; }
+  .observation-zone{ background:rgba(46,158,85,.15); border:2px dashed var(--green); border-radius:8px; padding:16px; margin:16px 0; }
+  .observation-zone strong{ color:var(--green); }
+  .option-card{ background:rgba(244,168,61,.1); border-left:4px solid #F4A83D; padding:14px; border-radius:8px; margin:16px 0; }
+  .option-card strong{ color:#B8840D; }
+  .warning-box{ background:rgba(212,69,69,.1); border-left:4px solid #D64545; padding:14px; border-radius:8px; margin:16px 0; }
+  .warning-box strong{ color:#8a2f2f; }
+  .scenario{ background:var(--chalk); border-left:6px solid var(--green); padding:16px; border-radius:8px; margin:12px 0; }
+  .scenario-title{ font-weight:800; font-size:.9rem; color:var(--ink); margin-bottom:8px; }
+  .scenario-desc{ font-size:.85rem; color:#4a5a64; line-height:1.5; }
+  h3.section-h3{ color:var(--ink); font-weight:800; font-size:1.05rem; margin-top:0; margin-bottom:14px; text-transform:uppercase; letter-spacing:.5px; }
+
+  .footer{ text-align:center; margin-top:40px; padding-top:20px; border-top:2px solid rgba(39,52,59,.1); font-size:.85rem; color:#5a6a74; }
+
+  @media (max-width:700px){
+    .gear-pair{ grid-template-columns:1fr; gap:24px; }
+    h1{ font-size:1.6rem; } h2{ font-size:1.25rem; }
+    .gear-number{ font-size:2.4rem; } .gear-name{ font-size:1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<h1>🚗 Guide complet de conduite</h1>
+<div class="subtitle">Les vitesses et la technique de la 1ère roulante — Conduite fluide, sécurisée et économe</div>
+
+<div class="container">
+
+  <!-- ============ SECTION 1 : LES VITESSES ============ -->
+  <h2>📊 Les vitesses — Guide d'utilisation</h2>
+
+  <!-- PAIRE 1-2 -->
+  <div class="gear-pair-card">
+    <div class="gear-pair">
+      <div class="gear g1">
+        <div class="gear-number">1ʳᵉ</div>
+        <div class="gear-name">La FORCE</div>
+        <div class="speed-range">0 → 20 km/h</div>
+        <h3>À quoi ça sert ?</h3>
+        <p>La 1ʳᵉ est ta « vitesse intelligente ». Elle te permet de bouger lentement et de garder le contrôle total en toutes circonstances.</p>
+        <h3>Quand l'utiliser ?</h3>
+        <ul>
+          <li>Démarrer à l'arrêt (feu, stop, parking)</li>
+          <li>Manœuvrer (créneaux, parking, demi-tour)</li>
+          <li>Ralentir sans freiner si mauvaise visibilité</li>
+          <li>Laisser passer une voiture sans s'arrêter</li>
+          <li>Conduite très lente en contrôle maximal</li>
+        </ul>
+        <h3>Point clé</h3>
+        <p><strong>À utiliser peu</strong> — tu passes en 2ᵉ dès 15-20 km/h pour économiser l'essence et fluidifier ta conduite.</p>
+      </div>
+      <div class="gear g2">
+        <div class="gear-number">2ᵉ</div>
+        <div class="gear-name">La VILLE LENTE</div>
+        <div class="speed-range">20 → 40 km/h</div>
+        <h3>À quoi ça sert ?</h3>
+        <p>La 2ᵉ est ta vitesse urbaine polyvalente. Assez de puissance pour redémarrer vite, tout en restant économe et réactive.</p>
+        <h3>Quand l'utiliser ?</h3>
+        <ul>
+          <li>Zones 30 km/h (écoles, quartiers)</li>
+          <li>Giratoires et carrefours complexes</li>
+          <li>Embouteillages (stop-and-go fréquents)</li>
+          <li>Petites routes sinueuses avec virages</li>
+          <li>Circulation avec arrêts réguliers</li>
+        </ul>
+        <h3>Point clé</h3>
+        <p><strong>Transition vers la 3ᵉ</strong> — dès 35-40 km/h et circulation fluide, passe en 3ᵉ pour une meilleure économie.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAIRE 3-4 -->
+  <div class="gear-pair-card">
+    <div class="gear-pair">
+      <div class="gear g3">
+        <div class="gear-number">3ᵉ</div>
+        <div class="gear-name">La VILLE</div>
+        <div class="speed-range">40 → 60 km/h</div>
+        <h3>À quoi ça sert ?</h3>
+        <p>La 3ᵉ est ta « vitesse de croisière urbaine ». Le meilleur compromis entre sécurité, économie et confort. La plus utilisée en apprentissage.</p>
+        <h3>Quand l'utiliser ?</h3>
+        <ul>
+          <li>Circulation urbaine normale (50 km/h max)</li>
+          <li>Routes de campagne avec virages modérés</li>
+          <li>Accélération en sortie de carrefour</li>
+          <li>Freinage progressif en réduisant doucement</li>
+          <li>Vitesse « de référence » en ville</li>
+        </ul>
+        <h3>Point clé</h3>
+        <p><strong>La 3ᵉ est ton alliée</strong> — utilise-la une grande partie du temps en apprentissage. Sécurité + économie + contrôle.</p>
+      </div>
+      <div class="gear g4">
+        <div class="gear-number">4ᵉ</div>
+        <div class="gear-name">La ROUTE</div>
+        <div class="speed-range">60 → 80 km/h</div>
+        <h3>À quoi ça sert ?</h3>
+        <p>La 4ᵉ est ta vitesse « semi-rapide ». Efficace sur route, consommation réduite. Moins de puissance, plus d'économie.</p>
+        <h3>Quand l'utiliser ?</h3>
+        <ul>
+          <li>Routes nationales à 80-90 km/h</li>
+          <li>Routes de campagne rapides sans virages serrés</li>
+          <li>Autoroutes lentes ou avec embouteillages</li>
+          <li>Dépassements quand tu as assez de puissance</li>
+          <li>Longs trajets avec circulation rapide</li>
+        </ul>
+        <h3>Point clé</h3>
+        <p><strong>Vigilance accrue</strong> — à cette vitesse, les distances de freinage augmentent beaucoup. Reste attentif !</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAIRE 5-6 -->
+  <div class="gear-pair-card">
+    <div class="gear-pair">
+      <div class="gear g5">
+        <div class="gear-number">5ᵉ</div>
+        <div class="gear-name">L'AUTOROUTE</div>
+        <div class="speed-range">80 km/h et +</div>
+        <h3>À quoi ça sert ?</h3>
+        <p>La 5ᵉ est ta vitesse d'autoroute. La plus économe, très confortable. Le moteur tourne bas : moins de bruit, moins de consommation.</p>
+        <h3>Quand l'utiliser ?</h3>
+        <ul>
+          <li>Autoroutes fluides (130 km/h ou limite locale)</li>
+          <li>Routes à 110 km/h rapides et dégagées</li>
+          <li>Longs trajets (vacances, trajets entre villes)</li>
+          <li>Consommation minimale d'essence</li>
+          <li>Confort et moins de vibrations</li>
+        </ul>
+        <h3>Point clé</h3>
+        <p><strong>⚠️ Vigilance maximale</strong> — distances de freinage très longues, moins de manœuvrabilité rapide.</p>
+      </div>
+      <div class="gear g6">
+        <div class="gear-number">6ᵉ</div>
+        <div class="gear-name">L'ULTRA ROUTE</div>
+        <div class="speed-range">100 km/h et +</div>
+        <h3>À quoi ça sert ?</h3>
+        <p>La 6ᵉ (si ton véhicule en a une) est pour les longs trajets autoroutiers à vitesse stabilisée. Encore plus économe que la 5ᵉ, régime moteur très bas.</p>
+        <h3>Quand l'utiliser ?</h3>
+        <ul>
+          <li>Autoroutes très fluides</li>
+          <li>Routes rapides dégagées à vitesse stable</li>
+          <li>Très longs trajets</li>
+          <li>Consommation extrêmement basse</li>
+          <li>Confort maximal (moteur très silencieux)</li>
+        </ul>
+        <h3>Point clé</h3>
+        <p><strong>📌 Boîte 5 ou 6 vitesses ?</strong> Beaucoup de véhicules (Clio 5, 208…) n'ont que 5 rapports. Dans ce cas, la 5ᵉ est ta dernière vitesse, et c'est parfaitement normal.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- GRAPHIQUE -->
+  <div class="chart-section">
+    <div class="chart-title">📊 Plages de vitesses — Vue d'ensemble</div>
+    <div class="speed-scale">
+      <div class="speed-bar sb1"><div>1ʳᵉ</div><div style="font-size:.7rem; margin-top:4px;">0-20</div></div>
+      <div class="speed-bar sb2"><div>2ᵉ</div><div style="font-size:.7rem; margin-top:4px;">20-40</div></div>
+      <div class="speed-bar sb3"><div>3ᵉ</div><div style="font-size:.7rem; margin-top:4px;">40-60</div></div>
+      <div class="speed-bar sb4"><div>4ᵉ</div><div style="font-size:.7rem; margin-top:4px;">60-80</div></div>
+      <div class="speed-bar sb5"><div>5ᵉ</div><div style="font-size:.7rem; margin-top:4px;">80+</div></div>
+    </div>
+    <p style="text-align:center; font-size:.95rem; color:#4a6b66; margin-top:20px; line-height:1.6;">
+      <strong>🎯 La clé de la conduite responsable :</strong><br>
+      Anticipe les ralentissements avec le <strong>frein moteur</strong> plutôt que les freins. Moins d'arrêts = moins de consommation ⛽ + meilleure maîtrise 🎯
+    </p>
+  </div>
+
+  <!-- ============ SECTION 2 : COMPARATIFS ============ -->
+  <h2>🔄 Comparatif d'utilisation entre vitesses</h2>
+
+  <div class="section-card">
+    <h3 class="section-h3">1ʳᵉ vs 2ᵉ — Quand passer de l'une à l'autre ?</h3>
+    <table class="comparison-table">
+      <thead><tr><th>Critère</th><th>Reste en 1ʳᵉ</th><th>Passe en 2ᵉ</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Vitesse</strong></td><td>0-20 km/h</td><td>À partir de 15-20 km/h</td></tr>
+        <tr><td><strong>Situation</strong></td><td>Parking, manœuvre, démarrage</td><td>Circulation urbaine, zones 30</td></tr>
+        <tr><td><strong>Puissance</strong></td><td>Maximum, besoin de tirer fort</td><td>Moins de puissance, circulation fluide</td></tr>
+        <tr><td><strong>Économie</strong></td><td>Moins économe, à utiliser peu</td><td>Plus économe, vitesse « de transition »</td></tr>
+        <tr><td><strong>Contrôle</strong></td><td>Ultra-maîtrisé, très lent</td><td>Bon contrôle, assez de réactivité</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-card">
+    <h3 class="section-h3">2ᵉ vs 3ᵉ — Quand passer de l'une à l'autre ?</h3>
+    <table class="comparison-table">
+      <thead><tr><th>Critère</th><th>Reste en 2ᵉ</th><th>Passe en 3ᵉ</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Vitesse</strong></td><td>20-40 km/h</td><td>À partir de 35-40 km/h</td></tr>
+        <tr><td><strong>Situation</strong></td><td>Embouteillages, zones résidentielles</td><td>Circulation urbaine normale, routes 50 km/h</td></tr>
+        <tr><td><strong>Puissance</strong></td><td>Bonne force pour redémarrer vite</td><td>Moins de force, plus d'économie</td></tr>
+        <tr><td><strong>Économie</strong></td><td>Acceptable, mais moins que la 3ᵉ</td><td>Meilleur compromis sécurité/économie</td></tr>
+        <tr><td><strong>Usage</strong></td><td>Situation stressante, « sur le pied »</td><td>Circulation régulière, la plus utilisée</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-card">
+    <h3 class="section-h3">3ᵉ vs 4ᵉ — Quand passer de l'une à l'autre ?</h3>
+    <table class="comparison-table">
+      <thead><tr><th>Critère</th><th>Reste en 3ᵉ</th><th>Passe en 4ᵉ</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Vitesse</strong></td><td>40-60 km/h</td><td>À partir de 55-60 km/h</td></tr>
+        <tr><td><strong>Situation</strong></td><td>Villes, petites routes, circulation dense</td><td>Routes nationales, campagne, circulation rapide</td></tr>
+        <tr><td><strong>Puissance</strong></td><td>Reste au contrôle pour arrêts fréquents</td><td>Moins besoin de puissance, circulation lisse</td></tr>
+        <tr><td><strong>Économie</strong></td><td>Moins économe (régime moteur plus haut)</td><td>Économie améliorée, régime plus bas</td></tr>
+        <tr><td><strong>Trafic</strong></td><td>Si trafic, giratoires, virages fréquents</td><td>Si route dégagée, longue ligne droite</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-card">
+    <h3 class="section-h3">4ᵉ vs 5ᵉ — Quand passer de l'une à l'autre ?</h3>
+    <table class="comparison-table">
+      <thead><tr><th>Critère</th><th>Reste en 4ᵉ</th><th>Passe en 5ᵉ</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Vitesse</strong></td><td>60-80 km/h</td><td>À partir de 75-80 km/h</td></tr>
+        <tr><td><strong>Situation</strong></td><td>Routes, autoroutes avec trafic</td><td>Autoroutes fluides, longs trajets rapides</td></tr>
+        <tr><td><strong>Puissance</strong></td><td>Réactivité possible si besoin de dépasser</td><td>Peu de puissance, vitesse stabilisée</td></tr>
+        <tr><td><strong>Économie</strong></td><td>Bonne consommation</td><td>Meilleure consommation de tous les rapports</td></tr>
+        <tr><td><strong>Vigilance</strong></td><td>Vigilance requise, distances augmentent</td><td>Vigilance maximale, freinage plus loin</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ============ SECTION 3 : 1ère ROULANTE ============ -->
+  <h2>🎯 La 1ʳᵉ roulante — Technique de sécurité et d'observation</h2>
+
+  <div class="section-card">
+    <h3 class="section-h3">Qu'est-ce que la 1ʳᵉ roulante ?</h3>
+    <div class="definition">
+      <h3>Définition</h3>
+      <p>La <strong>1ʳᵉ roulante</strong> est une technique de conduite sécurisée qui te permet d'approcher très lentement une intersection difficile (mauvaise visibilité, priorité à droite, etc.). La voiture roule au ralenti (8 km/h) et tu es en <strong>position de sécurité prête à réagir</strong> : tu peux freiner, jouer de l'embrayage, ou accélérer à tout moment selon ce que tu observes.</p>
+    </div>
+    <p style="font-size:.95rem; line-height:1.6; color:#3a4a54;">
+      <strong>Le principe clé :</strong> tu passes de la 2ᵉ à la 1ʳᵉ progressivement. Le frein moteur naturel de la 1ʳᵉ t'amène exactement à la vitesse du ralenti. À ce moment, tu es en position de sécurité et tu peux te concentrer sur l'observation.
+    </p>
+  </div>
+
+  <div class="section-card">
+    <h3 class="section-h3">Comment ça fonctionne ? Les 5 phases</h3>
+
+    <div class="phase">
+      <div class="phase-title">🚗 Phase 1 — Approche en 2ᵉ (30-40 km/h)</div>
+      <div class="phase-desc">Tu roules en 2ᵉ à une vitesse normale. Tu vois une intersection difficile devant toi : priorité à droite, cédez-le-passage, ou mauvaise visibilité. Tu dois ralentir pour bien observer.</div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-title">⬇️ Phase 2 — Freinage léger et passage en 1ʳᵉ (vers 15 km/h)</div>
+      <div class="phase-desc">Tu <strong>freines très légèrement</strong> (pas un freinage d'urgence). Tu <strong>débrayes partiellement</strong> et tu <strong>mets la 1ʳᵉ</strong>. À ~15 km/h, tu relâches doucement l'embrayage (progressivement, comme un démarrage au ralenti).</div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-title">📉 Phase 3 — Frein moteur naturel (15 → 8 km/h)</div>
+      <div class="phase-desc">Une fois l'embrayage engagé en 1ʳᵉ, le <strong>frein moteur agit naturellement</strong>. La voiture ralentit de 15 km/h jusqu'à environ <strong>8 km/h</strong> (le ralenti naturel en 1ʳᵉ). Tu ne touches plus aux pédales, le frein moteur fait tout.</div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-title">👀 Phase 4 — Position de sécurité et observation (8 km/h)</div>
+      <div class="phase-desc">
+        La voiture roule au ralenti (~8 km/h). Tu es maintenant en <strong>position de sécurité</strong> :<br>
+        <strong>✓ Pied droit devant le frein</strong> — prêt à freiner à tout moment<br>
+        <strong>✓ Pied gauche devant l'embrayage</strong> — prêt à jouer finement si visibilité très réduite<br>
+        <strong>✓ Mains sur le volant</strong> — contrôle du véhicule<br>
+        <strong>✓ Regard partout</strong> — devant (ta trajectoire), droite (rue prioritaire), rétroviseurs, écoute<br><br>
+        Tes pieds sont prêts à réagir. C'est ça qui te permet d'être réactif ET de pouvoir utiliser la méthode « centimètre par centimètre » si jamais tu n'as vraiment pas de visibilité.
+      </div>
+    </div>
+
+    <div class="observation-zone">
+      <strong>🎯 À ce moment :</strong> tu valides la sécurité de l'intersection. Tu as pu bien voir (ou pas). Tes pieds et tes mains sont prêts à agir si besoin. Aucun moment de « détente » — tout est en vigilance contrôlée.
+    </div>
+
+    <div class="phase">
+      <div class="phase-title">✅ Phase 5 — Franchissement ou adaptation</div>
+      <div class="phase-desc">
+        <strong>Cas A — C'est dégagé :</strong> tu accélères progressivement. À ~15-20 km/h, tu passes en 2ᵉ et tu reprends une circulation normale.<br><br>
+        <strong>Cas B — Toujours pas visible :</strong> tu continues en 1ʳᵉ au ralenti, ou tu utilises l'option « centimètre par centimètre » ci-dessous.
+      </div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <h3 class="section-h3">Option avancée : le contrôle centimètre par centimètre</h3>
+    <div class="option-card">
+      <strong>Quand l'utiliser ?</strong> Quand tu es en 1ʳᵉ au ralenti (8 km/h), en position de sécurité, mais que <strong>tu n'as vraiment pas de visibilité</strong>. Tu dois avancer très progressivement en contrôlant chaque centimètre avec tes pieds.
+    </div>
+    <p style="font-size:.95rem; line-height:1.6; color:#3a4a54; margin-bottom:16px;">
+      Une fois au ralenti en 1ʳᵉ (8 km/h) et en <strong>position de sécurité</strong> (pied droit devant le frein, pied gauche devant l'embrayage), tu peux <strong>jouer finement avec l'embrayage et le frein</strong> :
+    </p>
+    <div class="phase" style="border-left-color:#F4A83D; background:rgba(244,168,61,.05);">
+      <div class="phase-title">📍 Pour avancer très lentement :</div>
+      <div class="phase-desc">Avec ton <strong>pied gauche</strong>, relâche très légèrement l'embrayage (quelques millimètres). La voiture avance tout doucement. Tu contrôles précisément la vitesse avec l'embrayage seul.</div>
+    </div>
+    <div class="phase" style="border-left-color:#F4A83D; background:rgba(244,168,61,.05);">
+      <div class="phase-title">⏸️ Pour ralentir ou s'arrêter :</div>
+      <div class="phase-desc">Avec ton <strong>pied droit</strong>, appuie légèrement sur le frein, ou rapproche l'embrayage avec le pied gauche. Ça te permet d'arrêter précisément la voiture pour observer, puis de repartir.</div>
+    </div>
+    <p style="font-size:.9rem; color:#4a5a64; margin-top:16px; font-style:italic;">
+      💡 C'est très progressif et contrôlé. Tu avances centimètre par centimètre, tu observes, tu t'arrêtes, tu observes encore. Tes pieds restent actifs et prêts à réagir à tout moment.
+    </p>
+  </div>
+
+  <div class="section-card">
+    <h3 class="section-h3">Cas d'utilisation réels</h3>
+    <div class="scenario">
+      <div class="scenario-title">🚦 Priorité à droite sans visibilité</div>
+      <div class="scenario-desc">Tu approches d'une intersection classique : priorité à droite. Tu ne peux pas bien voir la rue de droite (immeuble, parking, arbre). Tu passes en 1ʳᵉ roulante vers 15 km/h, tu ralentis naturellement à 8 km/h. En position de sécurité, tu observes bien à droite. Si c'est clair, tu franchis en accélérant doucement.</div>
+    </div>
+    <div class="scenario">
+      <div class="scenario-title">⬜ Cédez-le-passage avec mauvaise visibilité</div>
+      <div class="scenario-desc">Tu arrives à un cédez-le-passage. La rue principale n'est pas visible (virage, bâtiment qui cache la vue). 1ʳᵉ roulante vers 15 km/h, le frein moteur t'amène à 8 km/h. Tu observes devant, puis à droite et à gauche. Une voiture arrive ? Tu relâches l'embrayage un peu plus pour laisser passer, sans freiner. C'est fluide et contrôlé.</div>
+    </div>
+    <div class="scenario">
+      <div class="scenario-title">🏘️ Petite rue avec beaucoup de voitures garées</div>
+      <div class="scenario-desc">Tu entres dans une petite rue de quartier où les voitures garées réduisent la visibilité. Tu passes en 1ʳᵉ roulante vers 20 km/h. Le frein moteur te ralentit progressivement. À 8 km/h, tu observes bien partout. Si une voiture arrive en sens inverse, tu la vois à temps et tu peux t'arrêter en jouant de l'embrayage.</div>
+    </div>
+    <div class="scenario">
+      <div class="scenario-title">🚗 Sortie de parking ou de cour fermée</div>
+      <div class="scenario-desc">Tu sors d'un parking souterrain ou d'une cour fermée. À la sortie, très peu de visibilité sur la rue. Tu passes en 1ʳᵉ roulante, tu ralentis au ralenti. En position de sécurité, tu observes partout. Tu peux avancer centimètre par centimètre (jeu embrayage + frein) jusqu'à bien voir.</div>
+    </div>
+    <div class="scenario">
+      <div class="scenario-title">⏳ Croisement avec une voiture qui ne respecte pas la priorité</div>
+      <div class="scenario-desc">Tu arrives à une intersection en tant que prioritaire. Une voiture arrive de la droite sans ralentir (elle ne respecte pas la priorité). Tu la vois en 1ʳᵉ roulante, tu relâches l'embrayage un peu plus ou tu freines très légèrement. Tu la laisses passer sans t'arrêter franchement, juste par un ralentissement ultra-progressif. C'est très réactif et fluide.</div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <h3 class="section-h3">Points clés à retenir</h3>
+    <div class="warning-box">
+      <strong>⚠️ Le frein moteur en 1ʳᵉ ramène automatiquement à 8 km/h</strong><br>
+      Tu ne dois pas freiner activement pour arriver au ralenti. Le frein moteur fait le travail. À ce moment, tu es en position de sécurité (pied droit devant le frein, pied gauche devant l'embrayage) et tu peux observer l'intersection tout en restant prêt à réagir.
+    </div>
+    <div class="option-card">
+      <strong>💡 La position de sécurité, c'est le moment clé</strong><br>
+      Une fois en 1ʳᵉ au ralenti (8 km/h) : pied droit prêt sur le frein, pied gauche prêt sur l'embrayage, mains sur le volant. Tu es 100% disponible pour observer et réagir. C'est ça qui rend la technique sûre.
+    </div>
+    <div class="warning-box">
+      <strong>⚠️ À ne pas faire</strong><br>
+      ✗ Ne mets pas au point mort avec le frein enfoncé (tu perds le frein moteur)<br>
+      ✗ Ne reste pas en 2ᵉ pour « observer lentement » — tu ne seras pas assez lent<br>
+      ✗ Ne pense pas que c'est « juste pour les manœuvres » — c'est surtout pour la sécurité aux intersections difficiles
+    </div>
+  </div>
+
+  <div style="background:rgba(46,158,85,.15); border-left:4px solid var(--green); border-radius:8px; padding:20px; margin-bottom:30px;">
+    <h3 class="section-h3" style="color:var(--green);">🎯 Résumé de la 1ʳᵉ roulante</h3>
+    <p style="line-height:1.7; font-size:.95rem; color:#3a4a54;">
+      La 1ʳᵉ roulante, c'est le passage fluide de la 2ᵉ à la 1ʳᵉ en approchant une intersection difficile. Le frein moteur naturel t'amène au ralenti (8 km/h). À ce moment, tu es en position de sécurité (pied droit sur le frein, pied gauche sur l'embrayage, mains sur le volant) — tu observes 100% l'intersection et tu es prêt à réagir à tout moment (freiner, jouer de l'embrayage, accélérer) avant de franchir. C'est la sécurité par l'observation progressive et fluide.
+    </p>
+  </div>
+
+  <div class="footer">
+    <p>Guide pédagogique complet pour l'apprentissage de la conduite<br><small>Pour apprentis conducteurs (15-16 ans) — Applicable à tous les véhicules</small></p>
+  </div>
+
+</div>
+
+</body>
+</html>
